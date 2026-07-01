@@ -1,0 +1,1 @@
+It contains the precomputed intermediate graph from subpockets, protein local region, and molecular structure.
