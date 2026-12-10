@@ -118,7 +118,7 @@ class getGemoetric_Feature():
             return torch.cat([forward_pairs, backward_pairs], dim=1)         
 
 
-    def get_geome_features(self, output, spatial_graph, seq_feas,name,top_k=500):
+    def get_geome_features(self, output, spatial_graph, seq_feas,name,top_k=400):
 
         with torch.no_grad():
             esm_embedding, amino_acid_one_hot, amino_acid_property = seq_feas
