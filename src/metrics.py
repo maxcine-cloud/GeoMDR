@@ -168,22 +168,5 @@ class Evaluator:
         """Get the mode ('max' or 'min') for the given metric"""
         return 'min' if metric_name in Evaluator.min_metrics else 'max'
         
-        
-    def cal_mean_var(self, kfold_metrics,metrics_to_evaluate,names='res'):
-        """
-        kfold_metrics:[-1,5,6]
-        names:[,1]
-        """
-        mean=pd.DataFrame(np.round(np.mean(np.array(kfold_metrics).reshape(-1,5,10),axis=1),6),columns = metrics_to_evaluate)
-        std=pd.DataFrame(np.round(np.std(np.array(kfold_metrics).reshape(-1,5,10),axis=1),6),columns = metrics_to_evaluate)
-        
-        mean=mean.astype(str)
-        std=std.astype(str)
-        
-        all_metric=pd.DataFrame(np.array(names).reshape(-1,1),columns = ['model'])
-        
-        for me_na,clona in zip(['loss','accuracy','precision','recall','specificity','bacc','mcc','f1-score','roc-auc','pr-auc'],list(mean.columns)):
-            all_metric[me_na]=mean[clona]+'±'+std[clona]
-            
-        return all_metric          
+
         
